@@ -1,6 +1,6 @@
 ﻿using GYMSystem_Part04.Entites;
 
-namespace GYMSystem_Part04.Repositories
+namespace GYMSystem_Part04.Repositories.Interfaces
 {
     public interface IPlanRepository
     {

@@ -1,5 +1,6 @@
 ﻿using GYMSystem_Part04.Context;
 using GYMSystem_Part04.Entites;
+using GYMSystem_Part04.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace GYMSystem_Part04.Repositories.Classes
@@ -15,7 +16,7 @@ namespace GYMSystem_Part04.Repositories.Classes
 
         public async Task<IEnumerable<Plan>> GetAllPlansAsync(CancellationToken ct = default)
         {
-            return await context.Plans.AsNoTracking().ToListAsync();
+            return await context.Plans.AsNoTracking().ToListAsync(ct);
         }
 
         public async Task<Plan?> GetPlanByIdAsync(int Id, CancellationToken ct = default)
