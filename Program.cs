@@ -1,6 +1,8 @@
 using GYMSystem_Part04.Context;
-using GYMSystem_Part04.Repositories;
 using GYMSystem_Part04.Repositories.Classes;
+using GYMSystem_Part04.Repositories.Interfaces;
+using GYMSystem_Part04.Services.Classes;
+using GYMSystem_Part04.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace GYMSystem_Part04
@@ -21,6 +23,9 @@ namespace GYMSystem_Part04
 
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
 
             var app = builder.Build();
 
